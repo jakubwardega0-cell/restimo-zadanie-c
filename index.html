@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wejście do sieci – Pasibus</title>
+<title>Restimo – zadanie C</title>
+<meta name="description" content="Jakub Wardęga · wybór sieci, pilotaż, ryzyka i plan na 90 dni">
+<meta property="og:title" content="Restimo – zadanie C">
+<meta property="og:description" content="Jakub Wardęga · wybór sieci, pilotaż, ryzyka i plan na 90 dni">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -192,6 +196,7 @@ a.person:hover{border-color:var(--vi);transform:translateY(-2px)}
 .choice.ke.sel{background:var(--ke)}
 .detail{margin-top:14px;background:var(--card);border-radius:16px;padding:18px;display:none}
 .detail.on{display:block;animation:in .3s ease}
+.detail .card{background:var(--bg);border:1px solid var(--line,rgba(127,127,127,.25))}
 .road{margin-top:24px}
 .stop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .stop .when{font:900 20px Archivo,sans-serif;white-space:nowrap;color:var(--vi)}
@@ -231,6 +236,7 @@ a.person:hover{border-color:var(--vi);transform:translateY(-2px)}
 @keyframes tsBeam{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
 @keyframes tsHalo{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.view.on .ts-logo img,.view.on .ts-logo::before,.view.on .ts-logo::after{animation:none}.ts-logo::after{opacity:1}}
+.refs{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.refs>b{font:800 16px Archivo,sans-serif}.refs .pills{margin:12px 0 4px}
 /* credo */
 .credo{margin-top:40px;padding:clamp(22px,4vw,40px);border-radius:24px;background:linear-gradient(150deg,#6b45ff,#5b35e8 55%,#3f22b5);color:#fff;position:relative;overflow:hidden}
 .credo::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,61,.35),transparent 70%);pointer-events:none}
@@ -483,11 +489,28 @@ a.person:hover{border-color:var(--vi);transform:translateY(-2px)}
   </div>
 
   <div class="fork">
-    <div class="q">Wniosek: Pasibus to druga sieć na liście</div>
-    <p style="max-width:70ch;margin:0 auto 18px;text-align:center">Sieć pasuje produktowo, ale kasa Oracle Simphony nie ma dziś integracji z Restimo. Bez niej pilotaż nie obejmie kasy. Zgłaszam temat zespołowi integracji i wracam do Pasibusa, gdy będzie termin. Do tego czasu prowadzę Tutti Santi.</p>
-    <div class="choices"><button class="choice" data-go="tutti"><b>Tutti Santi</b><span>Pierwsza sieć: plan, pilotaż, ryzyka.</span></button><button class="choice ke" data-go="planb"><b>Plan B</b><span>Jak wracam do sieci, które dziś mówią „nie teraz”.</span></button></div>
+    <div class="q">Po pierwszej rozmowie: czy Pasibus jest zainteresowany Restimo?</div>
+    <div class="choices" id="pzPick"><button class="choice" data-pz="T"><b>TAK</b><span>Restimo obok Ordering Stack i pilotaż w dwóch lokalach.</span></button><button class="choice ke" data-pz="N"><b>NIE</b><span>Pytam o powód i zostawiam Pasibusa na obserwację.</span></button></div>
+    <div class="detail" id="pzT">
+      <h3>TAK: zaczynam tam, gdzie się nie nakładamy</h3>
+      <div class="grid" style="margin-top:12px">
+        <div class="card"><h3>Ordering Stack zostaje</h3><p>Kioski, Pasi Apka i drive-thru działają dalej jak dziś. Restimo bierze aplikacje dostaw i kurierów.</p></div>
+        <div class="card"><span class="tag t-hip">hipoteza</span><h3>Lokale tylko z odbiorem</h3><p>W Warszawie 4 z 9 punktów w Wolcie ma tylko odbiór osobisty. Kurierzy przez Restimo (Wolt Drive, Uber Direct, Glovo On-Demand) mogą tam uruchomić dostawy.</p></div>
+        <div class="card"><span class="tag t-fakt">warunek</span><h3>Kasa Oracle Simphony</h3><p>Restimo nie ma dziś tej integracji. Zgłaszam ją zespołowi integracji jako projekt z terminem, zanim pilotaż obejmie kasę.</p></div>
+        <div class="card"><h3>Pilotaż: 2 lokale we Wrocławiu, 6 tygodni</h3><p>Tydzień 1–2 spokojniejszy lokal, od 3. tygodnia dołącza najbardziej obłożony. Wybór lokali na danych z 4 tygodni, decyzja zarządu w 60. dniu.</p></div>
+      </div>
+    </div>
+    <div class="detail" id="pzN">
+      <h3>NIE: pytam o powód</h3>
+      <div class="grid" style="margin-top:12px">
+        <div class="card"><h3>„Mamy Ordering Stack”</h3><p>Kioski i aplikacja zostają u Ordering Stack. Pokazuję to, czego tam nie ma: aplikacje dostaw na jednym ekranie, menu zmieniane raz dla wszystkich kanałów, sprzedaż każdego lokalu w jednym raporcie.</p></div>
+        <div class="card"><h3>„Bez kasy to nie ma sensu”</h3><p>Zgoda. Wracam z terminem integracji z Oracle Simphony i wtedy proponuję pilotaż.</p></div>
+        <div class="card"><h3>„Nie teraz, otwieramy lokale”</h3><p>Test w jednym nowym otwarciu, razem z dyrektorem ekspansji: lokal startuje od razu z Restimo, bez zmian w działających.</p></div>
+        <div class="card"><h3>Jeśli nadal nie: obserwacja</h3><ul><li>termin integracji z Oracle Simphony</li><li>nowe otwarcia, np. parki handlowe</li><li>zmiana dostawcy lub koniec umowy</li><li>raz na kwartał jedna konkretna informacja</li></ul></div>
+      </div>
+    </div>
   </div>
-  <div class="navb"><button class="go alt" data-go="research">Wróć do listy</button><button class="go alt" data-go="tutti">Pierwsza sieć: Tutti Santi</button></div>
+  <div class="navb"><button class="go alt" data-go="research">Wróć do listy</button></div>
 </section>
 
 <section class="view" id="v-tak">
@@ -498,6 +521,11 @@ a.person:hover{border-color:var(--vi);transform:translateY(-2px)}
     <div class="card"><h3>Prosto do kasy</h3><p>Zamówienie z aplikacji trafia do Foodsoft bez przepisywania.</p></div>
     <div class="card"><h3>Menu raz dla wszystkich</h3><p>Brak składnika albo nowa cena: zmiana w jednym miejscu trafia do wszystkich kanałów i lokali.</p></div>
     <div class="card"><span class="tag t-fakt">warunek</span><h3>Foodsoft 5.8 i chmura</h3><p>Tyle wymaga integracja. Wersję sprawdzam w pierwszej rozmowie, konfigurację robi Foodsoft albo dealer.</p></div>
+  </div>
+  <div class="refs">
+    <b>Sieci, które już pracują na Restimo</b>
+    <div class="pills"><i>Gorąco Polecam</i><i>Costa Coffee</i><i>Subway</i><i>Sbarro</i><i>Berlin Döner Kebap</i><i>Salad Story</i><i>Thai Wok</i><i>Świat Pierogów</i><i>Cukiernia Sowa</i></div>
+    <p class="note">Źródło: prezentacja Restimo. Centrala nie jest pierwsza: inne sieci już przeszły wdrożenie, także pizzerie, np. Sbarro i Pizza Bunga we Wrocławiu.</p>
   </div>
   <h3 style="margin-top:34px">Pilotaż do wyboru: lokal własny, a po 2 tygodniach lokal franczyzowy</h3>
   <div class="choices" id="pilotPick" style="margin-top:12px">
@@ -654,7 +682,7 @@ function show(k){
   seen.add(k);if(k==='tak'||k==='nie')branch=k;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
   draw(k);
-  if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);
+  if(location.hash.slice(1)!==k){try{history.replaceState(null,'','#'+k)}catch(e){}}
   window.scrollTo({top:0,behavior:'instant'});
   if(k==='skan')skan();else stopSkan();
   if(k==='metoda')board();
@@ -824,7 +852,7 @@ document.querySelectorAll('#peopleT .person em').forEach(e=>{if(e.textContent.in
 
 /* pilot + objections */
 function pick(groupId,attr,prefix){document.getElementById(groupId).addEventListener('click',e=>{const b=e.target.closest('['+attr+']');if(!b)return;document.querySelectorAll('#'+groupId+' .choice').forEach(c=>c.classList.toggle('sel',c===b));document.querySelectorAll('[id^='+prefix+']').forEach(d=>d.classList.toggle('on',d.id===prefix+b.getAttribute(attr)))})}
-pick('pilotPick','data-pilot','p');pick('objPick','data-obj','o');
+pick('pilotPick','data-pilot','p');pick('objPick','data-obj','o');pick('pzPick','data-pz','pz');
 
 /* intro 2: aniołek Tutti Santi */
 const intro2=document.getElementById('intro2'),stage2=document.getElementById('stage2'),flash2=document.getElementById('flash2');
